@@ -111,6 +111,7 @@ Devex|devex.com|NGO`.split('\n').map(l=>{const[a,b,c]=l.split('|');return{n:a,d:
 const CATS=[...new Set(P.map(p=>p.c))];
 const SP={'Upwork':'https://www.upwork.com/nx/search/jobs/?q={q}','Fiverr':'https://www.fiverr.com/search/gigs?query={q}','Freelancer.com':'https://www.freelancer.com/jobs/?keyword={q}','PeoplePerHour':'https://www.peopleperhour.com/freelance-jobs?q={q}','Indeed':'https://www.indeed.com/jobs?q={q}','LinkedIn Jobs':'https://www.linkedin.com/jobs/search/?keywords={q}','We Work Remotely':'https://weworkremotely.com/remote-jobs/search?term={q}'};
 function searchUrl(p,q){q=(q||'').trim();if(!q)return'https://'+p.d;const e=encodeURIComponent(q);return SP[p.n]?SP[p.n].replace('{q}',e):'https://www.google.com/search?q=site:'+p.d+'+'+e;}
+function av(n){let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))%360;return'<span class="av" style="background:hsl('+h+',52%,40%)">'+esc(String(n).trim().charAt(0).toUpperCase())+'</span>'}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 const $=s=>document.querySelector(s);
 let _J=null;
@@ -144,22 +145,27 @@ function jobCard(j,m){
  return `<article class="card"><h3>${isNew(j)?'<span class="tag nw">New</span> ':''}${esc(j.t)}</h3><p class="m">${esc(j.c)}${j.l?' · '+esc(j.l):''}</p><p>${j.cat?`<span class="tag">${esc(j.cat)}</span>`:''}${j.y?`<span class="tag">${esc(j.y)}</span>`:''}${j.s?`<span class="tag pay">${esc(j.s)}</span>`:''}${j.dt?`<span class="tag">${esc(String(j.dt).slice(0,10))}</span>`:''}</p>${j.d?`<p class="pv">${esc(j.d)}</p>`:''}${co}<p class="m s">Source: ${esc(j.src)}</p><a class="btn" href="${esc(j.u)}" target="_blank" rel="noopener noreferrer">${lab}${esc(String(j.src).split(' · ')[0])}</a><div class="ac"><button class="btn o" data-txt="${esc(p)}" onclick="cp(this)">Copy apply prompt</button><button class="btn o" data-txt="${esc(cl)}" onclick="cp(this)">Copy cover letter</button></div><div class="ac"><button class="btn o" data-k="saved" data-u="${esc(j.u)}" onclick="sv(this,'saved')">${st=='saved'?'★ Saved':'☆ Save'}</button><button class="btn o" data-k="applied" data-u="${esc(j.u)}" onclick="sv(this,'applied')">${st=='applied'?'✓ Applied':'Mark applied'}</button><button class="btn o" data-u="${esc(j.u)}" data-t="${esc(j.t)}" onclick="shr(this)">Share</button></div></article>`;}
 function topPay(s){const n=(String(s).replace(/(\d)k\b/gi,'$1000').match(/\d[\d,]*/g)||[]).map(x=>+x.replace(/,/g,''));return n.length?Math.max(...n):0;}
 const CONTACT='ferdusalommahadi@gmail.com';
-const PUB='ca-pub-4306254455862264';
-function adHtml(k){const b='data-ad-client="'+PUB+'"';
- if(k=='banner')return'<ins class="adsbygoogle" style="display:inline-block;width:728px;height:90px" '+b+' data-ad-slot="6140919742"></ins>';
- if(k=='feed')return'<ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-ef+6k-30-ac+ty" '+b+' data-ad-slot="4658261774"></ins>';
- if(k=='article')return'<ins class="adsbygoogle" style="display:block;text-align:center" data-ad-layout="in-article" data-ad-format="fluid" '+b+' data-ad-slot="2354038773"></ins>';
- return'<ins class="adsbygoogle" style="display:inline-block;width:360px;height:800px" '+b+' data-ad-slot="3678407934"></ins>';}
-function runAds(){document.querySelectorAll('[data-ad]').forEach(h=>{const k=h.dataset.ad;if((k=='banner'&&innerWidth<760)||(k=='tall'&&innerWidth<1000)){h.remove();return}
+const PUB='ca-pub-9174323744315389';
+const SLOT={banner:'',feed:'',article:'',tall:''};
+const LAYOUT_KEY='';
+/* Ad units: create display ad units in your AdSense account (Ads > By ad unit) and paste each slot ID here.
+   Empty means no manual unit. Auto ads still work through the AdSense script on every page. */
+const SLOTS={banner:'',feed:'',article:'',tall:''};
+function adHtml(k){const b='data-ad-client="'+PUB+'"',sl=SLOTS[k];if(!sl)return'';
+ if(k=='banner')return'<ins class="adsbygoogle" style="display:inline-block;width:728px;height:90px" '+b+' data-ad-slot="'+sl+'"></ins>';
+ if(k=='feed')return'<ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-ef+6k-30-ac+ty" '+b+' data-ad-slot="'+sl+'"></ins>';
+ if(k=='article')return'<ins class="adsbygoogle" style="display:block;text-align:center" data-ad-layout="in-article" data-ad-format="fluid" '+b+' data-ad-slot="'+sl+'"></ins>';
+ return'<ins class="adsbygoogle" style="display:inline-block;width:360px;height:800px" '+b+' data-ad-slot="'+sl+'"></ins>';}
+function runAds(){document.querySelectorAll('[data-ad]').forEach(h=>{const k=h.dataset.ad;if(!SLOTS[k]){h.remove();return}if(!SLOT[k]||(k=='feed'&&!LAYOUT_KEY)){h.remove();return}if((k=='banner'&&innerWidth<760)||(k=='tall'&&innerWidth<1000)){h.remove();return}
  h.className='ad';h.innerHTML=adHtml(k);try{window.adsbygoogle=window.adsbygoogle||[];window.adsbygoogle.push({})}catch(e){}})}
 const FAQ={'Getting started':[
 ['What is Job Hunt?','A free website that shows live remote and freelance jobs, links to '+P.length+' job platforms, and helps you search for clients.'],
 ['Is Job Hunt free?','Yes. You do not need an account or payment. The site is supported by Google ads.'],
 ['Which devices work?','Any modern browser on a phone, tablet or computer.']],
 'Finding jobs':[
-['Where do the jobs come from?','Live listings come from Jobicy, Remote OK, Arbeitnow, We Work Remotely, The Muse, Adzuna and Jooble. Adzuna and Jooble collect jobs from many other websites, and each card names its source.'],
+['Where do the jobs come from?','Live listings come from Jobicy, Remote OK, Arbeitnow, We Work Remotely, The Muse and Jooble. Jooble collects jobs from many other websites, and each card names its source.'],
 ['What is Direct Apply?','Jobs from Remote OK, Arbeitnow and We Work Remotely. The Apply button opens the job page where you apply.'],
-['What is Job Posts?','Previews from Jobicy, The Muse, Adzuna and Jooble (and posts made on this device). Press View post to read the full post on its own website.'],
+['What is Job Posts?','Previews from Jobicy, The Muse and Jooble (and posts made on this device). Press View post to read the full post on its own website.'],
 ['What does Post a Job do?','You write your job once and tick the sites. You get a ready text to copy and a button that opens each site. Other websites do not let us fill their forms, so you paste the text there.'],
 ['How often do jobs update?','An automatic update runs every hour and the page reloads the list every hour while it is open. Sources can delay their own listings by a few hours.'],
 ['Why do I see no jobs?','Check your internet, try a shorter keyword such as "video", or reload the page. The job sources can also be down for a short time.'],
@@ -196,6 +202,21 @@ function bot(){
  $('#bc').onclick=e=>{if(e.target.dataset.k){cur=e.target.dataset.k;list()}};
  $('#bl').onclick=e=>{const b=e.target.closest('.q');if(b){const x=FAQ[cur][b.dataset.i];$('#bl').innerHTML=`<p class="qq">${esc(x[0])}</p><p class="aa">${esc(x[1])}</p><button class="q" id="bk">Back to questions</button>`;$('#bk').onclick=list}};
 }
+
+const PAGES=[['Jobs: Direct Apply and Job Posts','index.html','jobs remote freelance apply live'],['All Sites: search jobs on 100+ platforms','index.html','all sites platforms search'],['Platform directory','platforms.html','directory upwork fiverr platforms'],['Client Hunter: find clients','client-hunter.html','clients categories hunt'],['Freelancer tools','tools.html','tools calculators'],['Rate calculator','tools.html#rate','hourly rate price charge'],['Platform fee calculator','tools.html#fee','fees commission keep'],['Currency converter','tools.html#cur','exchange rate dollar taka euro'],['Invoice maker','tools.html#inv','invoice bill pdf'],['Time tracker','tools.html#tim','timer hours track'],['Proposal builder','tools.html#pro','proposal cover letter'],['Dashboard: projects and income','dashboard.html','income projects clients goal backup payments'],['Scam checker','learn.html','scam fraud safe fake'],['Skill roadmaps and guides','learn.html','learn guide roadmap start'],['Message templates','learn.html','template contract follow up message'],['100+ freelance websites list','freelance-websites.html','list all freelance websites'],['About Job Hunt','about.html','about us'],['Terms of use','terms.html','terms conditions'],['Privacy policy','privacy.html','privacy cookies data']];
+function gsOpen(){let o=document.getElementById('gso');if(!o){document.body.insertAdjacentHTML('beforeend','<div id="gso" role="dialog" aria-label="Search Job Hunt"><div class="gb"><input id="gsi" placeholder="Search pages, tools, platforms and jobs..." autocomplete="off"><div id="gsr"></div><p class="m s">Tip: press / or Ctrl+K to search from any page. Esc closes.</p></div></div>');o=document.getElementById('gso');o.onclick=e=>{if(e.target===o)gsClose()};document.getElementById('gsi').oninput=gsRun;document.getElementById('gsi').onkeydown=e=>{if(e.key=='Enter'){const a=document.querySelector('#gsr a');if(a)a.click()}}}
+ o.style.display='flex';const i=document.getElementById('gsi');i.value='';gsRun();i.focus();jobsData().then(()=>gsRun())}
+function gsClose(){const o=document.getElementById('gso');if(o)o.style.display='none'}
+function gsRun(){const q=(document.getElementById('gsi').value||'').trim().toLowerCase(),R=document.getElementById('gsr');
+ const m=t=>!q||q.split(/\s+/).every(w=>t.includes(w));let h='';
+ const pg=PAGES.filter(p=>m((p[0]+' '+p[2]).toLowerCase())).slice(0,q?8:6);
+ if(pg.length)h+='<h4>Pages and tools</h4>'+pg.map(p=>'<a href="'+p[1]+'">'+esc(p[0])+'</a>').join('');
+ const pl=q?P.filter(p=>m((p.n+' '+p.c+' '+p.d).toLowerCase())).slice(0,6):[];
+ if(pl.length)h+='<h4>Platforms</h4>'+pl.map(p=>'<a href="'+esc(searchUrl(p,''))+'" target="_blank" rel="noopener noreferrer">'+esc(p.n)+' <span class="m s">'+esc(p.c)+' ↗</span></a>').join('');
+ if(q&&_J){const J=_J.direct.concat(_J.posts).filter(j=>m((j.t+' '+j.c+' '+j.cat).toLowerCase())).slice(0,6);
+  if(J.length)h+='<h4>Live jobs</h4>'+J.map(j=>'<a href="'+esc(j.u)+'" target="_blank" rel="noopener noreferrer">'+esc(j.t)+' <span class="m s">'+esc(j.c)+' · '+esc(String(j.src).split(' · ')[0])+' ↗</span></a>').join('')}
+ R.innerHTML=h||'<p class="m">No match. Try a skill like "video" or a tool like "invoice".</p>'}
+addEventListener('keydown',e=>{const t=e.target&&e.target.tagName;if(e.key=='Escape')gsClose();else if((e.key=='/'&&t!='INPUT'&&t!='TEXTAREA'&&t!='SELECT')||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='k')){e.preventDefault();gsOpen()}});
 const CSS=`:root{--g:#16a34a;--gd:#14532d;--gl:#f0fdf4;--t:#0f172a;--m:#475569;--l:#dbe4dd}
 *{box-sizing:border-box;margin:0}body{font:16px/1.6 system-ui,"Segoe UI",Arial,sans-serif;color:var(--t);background:#fff}
 .wrap{max-width:1100px;margin:auto;padding:0 16px}h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;color:var(--gd)}h2{font-size:1.5rem;margin:28px 0 12px;color:var(--gd)}h3{font-size:1.05rem}
@@ -258,6 +279,19 @@ h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:5px;heig
 #intro .pb{width:200px;height:4px;background:#d1fae5;border-radius:4px;margin:24px auto 0;overflow:hidden}
 #intro .pb i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#10b981,#34d399);transform:translateX(-100%);animation:ldb 1.7s .2s ease forwards}
 @keyframes pop{from{opacity:0;transform:scale(.8)}}@keyframes fup{from{opacity:0;transform:translateY(12px)}}@keyframes ring{from{opacity:.8;transform:scale(.92)}to{opacity:0;transform:scale(1.3)}}@keyframes ldb{to{transform:none}}
+
+.sb{background:#fff;border:1px solid var(--l);border-radius:10px;height:42px;width:42px;font-size:1.05rem;cursor:pointer;margin-left:auto;margin-right:8px}
+@media(min-width:821px){.sb{margin-left:12px;margin-right:0;order:5}}
+.av{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;color:#fff;font-weight:800;flex:0 0 auto}.hd{display:flex;align-items:center;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-28px 0 8px;position:relative;z-index:2}.stats>div{background:#fff;border:1px solid var(--l);border-radius:14px;padding:14px;text-align:center;box-shadow:0 6px 22px rgba(15,23,42,.08)}.stats b{display:block;font-size:1.7rem;color:var(--gd);line-height:1.1}.stats span{font-size:.85rem;color:var(--m)}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr}.stats b{font-size:1.4rem}}
+.sk{min-height:230px;background:linear-gradient(90deg,#eef2f0 25%,#f8faf9 50%,#eef2f0 75%);background-size:200% 100%;animation:shim 1.3s infinite}@keyframes shim{to{background-position:-200% 0}}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:24px;text-align:left;margin-bottom:18px}.fg h4{color:var(--t);margin-bottom:8px}.fg a:not(.logo){display:block;color:var(--m);text-decoration:none;padding:3px 0}.fg a:not(.logo):hover{color:var(--gd);text-decoration:underline}
+@media(max-width:700px){.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}}
+footer .wrap>p{margin-top:8px}
+#gso{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:98;display:none;align-items:flex-start;justify-content:center;padding:70px 14px 14px}
+#gso .gb{background:#fff;border-radius:16px;width:min(620px,100%);max-height:80vh;overflow:auto;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#gsi{font-size:1.05rem;padding:12px 14px}#gsr h4{margin:12px 0 4px;color:var(--gd);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}#gsr a{display:block;padding:9px 10px;border-radius:8px;color:var(--t);text-decoration:none}#gsr a:hover,#gsr a:focus{background:var(--gl)}
 [hidden]{display:none!important}
 h2::before{align-self:stretch;height:auto;min-height:24px;flex:0 0 5px}
 .mb{display:none;background:#fff;border:1px solid var(--l);border-radius:10px;height:42px;padding:0 14px;font:inherit;font-size:.95rem;font-weight:700;color:var(--gd);cursor:pointer;line-height:1}
@@ -296,13 +330,13 @@ body{padding-bottom:76px}
 document.addEventListener('DOMContentLoaded',()=>{
   
   const ic=document.createElement('link');ic.rel='icon';ic.href='logo.png';document.head.appendChild(ic);
-  const fc=document.createElement('script');fc.async=true;fc.src='https://fundingchoicesmessages.google.com/i/pub-4306254455862264?ers=1';document.head.appendChild(fc);
+  const fc=document.createElement('script');fc.async=true;fc.src='https://fundingchoicesmessages.google.com/i/pub-9174323744315389?ers=1';document.head.appendChild(fc);
   (function sg(){if(!window.frames['googlefcPresent']){if(document.body){const f=document.createElement('iframe');f.style='width:0;height:0;border:none;z-index:-1000;left:-1000px;top:-1000px;display:none';f.name='googlefcPresent';document.body.appendChild(f)}else setTimeout(sg,0)}})();
   const pg=document.body.dataset.page,L=[['home','index.html','Jobs'],['plat','platforms.html','Platforms'],['hunt','client-hunter.html','Client Hunter'],['tools','tools.html','Tools'],['dash','dashboard.html','Dashboard'],['learn','learn.html','Learn']];
-  document.body.insertAdjacentHTML('afterbegin',`<header><div class="wrap"><a class="logo" href="index.html"><img src="logo.png" alt="" onerror="this.style.display='none'">Job <b>Hunt</b></a><button class="mb" aria-label="Open menu" aria-expanded="false">☰ More</button><nav>${L.map(x=>`<a href="${x[1]}" class="${pg==x[0]?'on':''}">${x[2]}</a>`).join('')}</nav><span class="badge">${P.length} Platforms</span></div></header>`);
+  document.body.insertAdjacentHTML('afterbegin',`<header><div class="wrap"><a class="logo" href="index.html"><img src="logo.png" alt="" onerror="this.style.display='none'">Job <b>Hunt</b></a><button class="sb" aria-label="Search" onclick="gsOpen()">🔍</button><button class="mb" aria-label="Open menu" aria-expanded="false">☰ More</button><nav>${L.map(x=>`<a href="${x[1]}" class="${pg==x[0]?'on':''}">${x[2]}</a>`).join('')}</nav><span class="badge">${P.length} Platforms</span></div></header>`);
   {const hd=document.querySelector('header');hd.querySelector('.mb').onclick=function(){const o=hd.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'✕ Close':'☰ More'}}
   if(document.body.dataset.t)document.querySelector('header').insertAdjacentHTML('afterend',`<section class="hero sm"><div class="wrap"><h1>${esc(document.body.dataset.t)}</h1><p>${esc(document.body.dataset.d||'')}</p></div></section>`);
-  document.body.insertAdjacentHTML('beforeend',`<footer><div class="wrap"><p>Job Hunt shows live listings from <a href="https://jobicy.com" target="_blank" rel="noopener noreferrer">Jobicy</a>, <a href="https://remoteok.com" target="_blank" rel="noopener noreferrer">Remote OK</a>, <a href="https://www.arbeitnow.com" target="_blank" rel="noopener noreferrer">Arbeitnow</a>, <a href="https://weworkremotely.com" target="_blank" rel="noopener noreferrer">We Work Remotely</a>, <a href="https://www.themuse.com" target="_blank" rel="noopener noreferrer">The Muse</a>, <a href="https://www.adzuna.com" target="_blank" rel="noopener noreferrer">Jobs by Adzuna</a> and <a href="https://jooble.org" target="_blank" rel="noopener noreferrer">Jooble</a>, refreshed every hour, and links to ${P.length} freelance and job platforms. Every button opens the original job page. Job Hunt is not affiliated with these websites.</p><p><a href="freelance-websites.html">100+ Freelance Websites</a> · <a href="privacy.html">Privacy Policy</a>${CONTACT?` · <a href="mailto:${CONTACT}">Contact</a>`:''}</p></div></footer>`);
+  document.body.insertAdjacentHTML('beforeend',`<footer><div class="wrap"><div class="fg"><div><a class="logo" href="index.html"><img src="logo.png" alt="" onerror="this.style.display='none'">Job <b>Hunt</b></a><p class="m s" style="margin-top:8px">All-in-one freelancing hub: ${P.length} freelance websites, live remote jobs and free tools for freelancers.</p></div><div><h4>Explore</h4><a href="index.html">Jobs</a><a href="platforms.html">Platforms</a><a href="client-hunter.html">Client Hunter</a><a href="freelance-websites.html">100+ Freelance Websites</a></div><div><h4>For freelancers</h4><a href="tools.html#rate">Rate calculator</a><a href="tools.html#fee">Platform fees</a><a href="tools.html#inv">Invoice maker</a><a href="dashboard.html">Dashboard</a><a href="learn.html">Guides</a></div><div><h4>Company</h4><a href="about.html">About</a><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy Policy</a>${CONTACT?`<a href="mailto:${CONTACT}">Contact</a>`:''}</div></div><p>Job Hunt shows live listings from <a href="https://jobicy.com" target="_blank" rel="noopener noreferrer">Jobicy</a>, <a href="https://remoteok.com" target="_blank" rel="noopener noreferrer">Remote OK</a>, <a href="https://www.arbeitnow.com" target="_blank" rel="noopener noreferrer">Arbeitnow</a>, <a href="https://weworkremotely.com" target="_blank" rel="noopener noreferrer">We Work Remotely</a>, <a href="https://www.themuse.com" target="_blank" rel="noopener noreferrer">The Muse</a> and <a href="https://jooble.org" target="_blank" rel="noopener noreferrer">Jooble</a>, refreshed every hour, and links to ${P.length} freelance and job platforms. Every button opens the original job page. Job Hunt is not affiliated with these websites.</p><p class="s">© 2026 Job Hunt. All rights reserved.</p></div></footer>`);
   bot();runAds();
   document.body.insertAdjacentHTML('beforeend','<button class="tt" id="tt" aria-label="Back to top">↑</button>');addEventListener('scroll',()=>{$('#tt').style.display=scrollY>700?'block':'none'});$('#tt').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 });
