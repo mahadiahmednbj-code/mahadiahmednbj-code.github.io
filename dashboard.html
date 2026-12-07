@@ -8,6 +8,7 @@
 <h2>Add a project</h2>
 <form id="pf" class="card"><div class="row"><div><label for="pc">Client</label><input id="pc" required></div><div><label for="pt">Project</label><input id="pt" required></div><div><label for="pa">Amount</label><input id="pa" type="number" min="0" step="0.01" required></div></div><div class="row"><div><label for="ps">Status</label><select id="ps"><option>Pending</option><option selected>In progress</option><option>Delivered</option><option>Paid</option></select></div><div><label for="pd">Due date</label><input id="pd" type="date"></div><div><label for="pp">Platform (optional)</label><input id="pp" list="pld" placeholder="e.g. Upwork"><datalist id="pld"></datalist></div><div style="align-self:end"><button class="btn" style="width:100%">Add project</button></div></div></form>
 <h2>Projects</h2><div class="row"><select id="fs"><option value="">All statuses</option><option>Pending</option><option>In progress</option><option>Delivered</option><option>Paid</option></select></div><div id="pl"></div>
+<h2>Expenses</h2><form id="ef" class="card"><div class="row"><div><label for="en">What did you spend on?</label><input id="en" required></div><div><label for="ea">Amount</label><input id="ea" type="number" min="0" step="0.01" required></div><div><label for="ed">Date</label><input id="ed" type="date"></div><div style="align-self:end"><button class="btn" style="width:100%">Add expense</button></div></div></form><div id="el"></div>
 <h2>Income by platform</h2><div id="pi" class="grid"></div>
 <h2>Clients</h2><div id="cl" class="grid"></div>
 <h2>Job applications</h2><div class="card" id="ap"></div>
@@ -15,19 +16,21 @@
 <div data-ad="article"></div></main>
 <script>
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}},sv2=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){alert('Could not save in this browser.')}};
-let PR=ld('jh_proj',[]),SY=ld('jh_sym','$');const fm=v=>SY+(Math.round(v*100)/100).toLocaleString(),mk=d=>(d||'').slice(0,7),today=()=>new Date().toISOString().slice(0,10),cm=()=>today().slice(0,7);
+let PR=ld('jh_proj',[]),SY=ld('jh_sym','$'),EX=ld('jh_exp',[]);const fm=v=>SY+(Math.round(v*100)/100).toLocaleString(),mk=d=>(d||'').slice(0,7),today=()=>new Date().toISOString().slice(0,10),cm=()=>today().slice(0,7);
 $('#sy').value=SY;$('#gl').value=ld('jh_goal','')||'';
 $('#sy').oninput=()=>{SY=$('#sy').value||'$';sv2('jh_sym',SY);draw()};$('#gl').oninput=()=>{sv2('jh_goal',$('#gl').value);draw()};
 function draw(){
  const paid=PR.filter(p=>p.st=='Paid'),sum=a=>a.reduce((t,p)=>t+p.amt,0),mp=sum(paid.filter(p=>mk(p.paidOn)==cm()));
  const due=sum(PR.filter(p=>p.st=='Delivered')),act=PR.filter(p=>p.st=='In progress').length,sv=Object.values(ld('jh_saved',{}));
- $('#sm').innerHTML=[['Earned this month',fm(mp)],['Earned in total',fm(sum(paid))],['Waiting for payment',fm(due)],['Active projects',act],['Jobs applied',sv.filter(x=>x.st=='applied').length]].map(x=>'<div class="card"><span class="m s">'+x[0]+'</span><span class="big">'+x[1]+'</span></div>').join('');
+ const em=EX.filter(x=>mk(x.d)==cm()).reduce((t,x)=>t+x.a,0);
+ $('#el').innerHTML=EX.slice(0,15).map((x,i)=>'<div class="res"><b>'+esc(x.n)+'</b><span>'+fm(x.a)+'</span><span class="m s">'+esc(x.d)+'</span><button class="btn o" data-x="'+i+'">Delete</button></div>').join('')||'<p class="m">No expenses yet. Add software, equipment or internet costs to see your real profit.</p>';
+ $('#sm').innerHTML=[['Earned this month',fm(mp)],['Earned in total',fm(sum(paid))],['Waiting for payment',fm(due)],['Active projects',act],['Jobs applied',sv.filter(x=>x.st=='applied').length],['Expenses this month',fm(em)],['Profit this month',fm(mp-em)]].map(x=>'<div class="card"><span class="m s">'+x[0]+'</span><span class="big">'+x[1]+'</span></div>').join('');
  const g=+$('#gl').value||0;$('#gb').style.width=g?Math.min(100,mp/g*100)+'%':'0';$('#gt').textContent=g?fm(mp)+' of '+fm(g)+' ('+Math.round(mp/g*100)+'%)':'Set a goal to see your progress.';
  const ms=[];for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);ms.push(d.toISOString().slice(0,7))}
  const vals=ms.map(m=>sum(paid.filter(p=>mk(p.paidOn)==m))),mx=Math.max(1,...vals);
  $('#ch').innerHTML=ms.map((m,i)=>'<div><span>'+fm(vals[i])+'</span><i style="height:'+Math.round(vals[i]/mx*100)+'px"></i>'+m.slice(5)+'/'+m.slice(2,4)+'</div>').join('');
  const f=$('#fs').value,L=PR.map((p,i)=>({p:p,i:i})).filter(x=>!f||x.p.st==f);
- $('#pl').innerHTML=L.length?L.map(x=>'<div class="res"><b>'+esc(x.p.title)+' <span class="m">· '+esc(x.p.client)+'</span></b><span>'+fm(x.p.amt)+'</span><span class="m s">'+(x.p.plat?esc(x.p.plat)+" ":"")+(x.p.due?'Due '+esc(x.p.due):'')+(x.p.paidOn?' Paid '+esc(x.p.paidOn):'')+'</span><select data-i="'+x.i+'">'+['Pending','In progress','Delivered','Paid'].map(s=>'<option'+(s==x.p.st?' selected':'')+'>'+s+'</option>').join('')+'</select><button class="btn o" data-v="'+x.i+'">Invoice</button><button class="btn o" data-d="'+x.i+'">Delete</button></div>').join(''):'<p class="m">No projects yet. Add your first one above.</p>';
+ $('#pl').innerHTML=L.length?L.map(x=>'<div class="res"><b>'+esc(x.p.title)+' <span class="m">· '+esc(x.p.client)+'</span></b><span>'+fm(x.p.amt)+'</span><span class="m s">'+(x.p.plat?esc(x.p.plat)+" ":"")+(x.p.due?'Due '+esc(x.p.due):'')+(x.p.due&&x.p.due<today()&&x.p.st!='Paid'?' <b class="od">Overdue</b>':'')+(x.p.paidOn?' Paid '+esc(x.p.paidOn):'')+'</span><select data-i="'+x.i+'">'+['Pending','In progress','Delivered','Paid'].map(s=>'<option'+(s==x.p.st?' selected':'')+'>'+s+'</option>').join('')+'</select><button class="btn o" data-v="'+x.i+'">Invoice</button><button class="btn o" data-d="'+x.i+'">Delete</button></div>').join(''):'<p class="m">No projects yet. Add your first one above.</p>';
  const pi={};paid.forEach(p=>{const k=p.plat||'Direct or other';pi[k]=(pi[k]||0)+p.amt});
  $('#pi').innerHTML=Object.keys(pi).sort((a,b)=>pi[b]-pi[a]).map(k=>'<div class="card"><h3>'+esc(k)+'</h3><span class="big">'+fm(pi[k])+'</span></div>').join('')||'<p class="m">Paid projects with a platform name appear here.</p>';
  const cs={};PR.forEach(p=>{const c=cs[p.client]=cs[p.client]||{n:0,t:0};c.n++;if(p.st=='Paid')c.t+=p.amt});
@@ -35,11 +38,14 @@ function draw(){
  $('#ap').innerHTML=sv.length?'<p class="m">'+sv.filter(x=>x.st=='saved').length+' saved · '+sv.filter(x=>x.st=='applied').length+' applied. Manage them in the Jobs page, My Jobs tab.</p>'+sv.sort((a,b)=>b.t-a.t).slice(0,8).map(x=>'<div class="kv" style="display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--l);padding:6px 0"><a href="'+esc(x.j.u)+'" target="_blank" rel="noopener noreferrer">'+esc(x.j.t)+'</a><span class="tag">'+(x.st=='applied'?'Applied':'Saved')+'</span></div>').join(''):'<p class="m">No saved or applied jobs yet. Use Save or Mark applied on the Jobs page.</p>';
 }
 $('#pld').innerHTML=P.map(p=>'<option value="'+esc(p.n)+'">').join('');
+$('#ed').value=today();
+$('#ef').onsubmit=e=>{e.preventDefault();EX.unshift({n:$('#en').value.trim(),a:+$('#ea').value||0,d:$('#ed').value||today()});sv2('jh_exp',EX);e.target.reset();$('#ed').value=today();draw()};
+$('#el').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.x!=null){EX.splice(+b.dataset.x,1);sv2('jh_exp',EX);draw()}};
 $('#fs').onchange=draw;
 $('#pf').onsubmit=e=>{e.preventDefault();const st=$('#ps').value;PR.unshift({client:$('#pc').value.trim(),title:$('#pt').value.trim(),amt:+$('#pa').value||0,st:st,plat:$('#pp').value.trim(),due:$('#pd').value,paidOn:st=='Paid'?today():''});sv2('jh_proj',PR);e.target.reset();draw()};
 $('#pl').onchange=e=>{const i=e.target.dataset.i;if(i==null)return;PR[i].st=e.target.value;PR[i].paidOn=e.target.value=='Paid'?today():'';sv2('jh_proj',PR);draw()};
 $('#pl').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.v!=null){const p=PR[+b.dataset.v];sv2('jh_invdraft',{client:p.client,title:p.title,amt:p.amt,sym:SY});location.href='tools.html#inv';return}if(b&&b.dataset.d!=null&&confirm('Delete this project?')){PR.splice(+b.dataset.d,1);sv2('jh_proj',PR);draw()}};
-const KEYS=['jh_proj','jh_goal','jh_sym','jh_saved','jh_posts','jh_time'];
+const KEYS=['jh_proj','jh_goal','jh_sym','jh_saved','jh_posts','jh_time','jh_exp'];
 function dl(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:type}));a.download=name;a.click()}
 $('#ex').onclick=()=>{const o={};KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!=null)o[k]=v});dl('job-hunt-backup.json',JSON.stringify(o),'application/json')};
 $('#im').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!confirm('Restore this backup? It replaces your current data.'))return;KEYS.forEach(k=>{if(typeof o[k]=='string'){JSON.parse(o[k]);localStorage.setItem(k,o[k])}});location.reload()}catch(x){alert('This file is not a valid backup.')}};r.readAsText(f)};
