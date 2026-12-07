@@ -1,7 +1,7 @@
 # Runs every hour on GitHub. Saves the latest jobs to jobs.json.
 # Free sources without a key: Arbeitnow, Remote OK, Jobicy, We Work Remotely, The Muse.
 # Optional sources (need a free key saved in GitHub Secrets): Adzuna, Jooble.
-import json, os, re, time, html, datetime, urllib.parse, urllib.request
+import json, os, re, time, html, datetime, urllib.error, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
@@ -24,10 +24,23 @@ def clean(s, n=170):
 def lst(v):
     return ", ".join(v) if isinstance(v, list) else (v or "")
 
+MAXAGE = 45 * 86400  # jobs older than 45 days are dropped
+GONE = set()
+
+def fresh(j):
+    dt = str(j.get("dt") or "")
+    if not dt:
+        return True
+    try:
+        t = datetime.datetime.fromisoformat(dt.replace("Z", "").replace(" ", "T")[:19])
+        return (datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) - t).total_seconds() < MAXAGE
+    except Exception:
+        return True
+
 def uniq(L):
     seen, out = set(), []
     for j in L:
-        if j.get("u") and j["u"] not in seen and j.get("t"):
+        if j.get("u") and j["u"] not in seen and j.get("t") and j["u"] not in GONE and fresh(j):
             seen.add(j["u"]); out.append(j)
     return out
 
@@ -49,6 +62,7 @@ S = {
     "mpool": [j for j in opl if j.get("src") == "The Muse"],
 }
 now = int(time.time())
+GONE.update(old.get("gone", []))
 t_adz, t_joo = old.get("t_adz", 0), old.get("t_joo", 0)
 SIX = 6 * 3600
 
@@ -207,7 +221,27 @@ if JKEY and now - t_joo >= SIX:
     except Exception as e:
         print("Jooble failed:", e)
 
-out = {"updated": now, "t_adz": t_adz, "t_joo": t_joo,
+# --- remove jobs whose page is gone (404/410). A small rotating sample is checked every hour. ---
+CHECK = ("weworkremotely.com", "remoteok.com", "arbeitnow.com", "jobicy.com", "themuse.com")
+def alive(u):
+    try:
+        urllib.request.urlopen(urllib.request.Request(u, headers=UA, method="HEAD"), timeout=15)
+        return True
+    except urllib.error.HTTPError as e:
+        return e.code not in (404, 410)
+    except Exception:
+        return True
+
+cand = [j for j in S["arb1"] + S["rok"] + S["wwr"] + S["jobi"] + S["muse"] + S["arb"] + S["mpool"] if any(h in str(j.get("u")) for h in CHECK)]
+if cand:
+    start = (now // 3600) * 17 % len(cand)
+    for k in range(min(30, len(cand))):
+        j = cand[(start + k * 7) % len(cand)]
+        if not alive(j["u"]):
+            GONE.add(j["u"])
+        time.sleep(0.3)
+
+out = {"gone": sorted(GONE)[-800:], "updated": now, "t_adz": t_adz, "t_joo": t_joo,
        "direct": uniq(S["arb1"] + S["rok"] + S["wwr"]), "posts": uniq(S["jobi"] + S["muse"] + S["joo"] + S["adz"]), "pool": uniq(S["arb"] + S["mpool"] + S["jpool"])}
 json.dump(out, open("jobs.json", "w", encoding="utf-8"), ensure_ascii=False)
 print("done: direct", len(out["direct"]), "posts", len(out["posts"]), "pool", len(out["pool"]))
