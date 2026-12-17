@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-site-verification" content="lGB8GUespf3anwGpOH1IYATlTyNpY8ypzTQWcnvbPcw"><meta name="google-adsense-account" content="ca-pub-9174323744315389"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9174323744315389" crossorigin="anonymous"></script><script src="site.js"></script><title>Free Freelancer Tools – Rate, Fees, Invoice | Job Hunt</title><meta name="description" content="Free tools for freelancers: rate calculator, platform fee calculator, currency converter, invoice maker, time tracker and proposal builder."><link rel="canonical" href="https://mahadiahmednbj-code.github.io/tools.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Job Hunt"><meta property="og:title" content="Free Freelancer Tools – Rate, Fees, Invoice | Job Hunt"><meta property="og:description" content="Free tools for freelancers: rate calculator, platform fee calculator, currency converter, invoice maker, time tracker and proposal builder."><meta property="og:url" content="https://mahadiahmednbj-code.github.io/tools.html"><meta property="og:image" content="https://mahadiahmednbj-code.github.io/logo.png"><meta name="twitter:card" content="summary"><style>@media print{body *{visibility:hidden}#invp,#invp *{visibility:visible}#invp{position:absolute;left:0;top:0;width:100%;border:0}}.pn[hidden]{display:none}.big{font-size:1.6rem;font-weight:800;color:var(--gd)}.kv{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--l);padding:6px 0}table.t{width:100%;border-collapse:collapse}table.t td,table.t th{padding:6px 8px;border-bottom:1px solid var(--l);text-align:left}table.t td.r,table.t th.r{text-align:right}</style></head>
+<body data-page="tools" data-t="Freelancer Tools" data-d="Calculators, invoice maker, time tracker and proposal builder. Everything runs in your browser.">
+<main class="wrap"><div data-ad="banner"></div>
+<p style="margin:0 0 10px"><a class="btn o" href="compare.html">Compare platforms</a> <a class="btn o" href="portfolio-builder.html">Portfolio builder</a> <a class="btn o" href="profile.html">Profile card</a> <button class="btn o" type="button" onclick="shareOpen()">Share tools</button></p>
+<div class="tabs" id="tb"><button class="on" data-p="rate">Rate Calculator</button><button data-p="fee">Platform Fees</button><button data-p="cur">Currency</button><button data-p="inv">Invoice</button><button data-p="tim">Time Tracker</button><button data-p="pro">Proposal Builder</button></div>
+
+<section id="rate" class="pn"><h2>What hourly rate should I charge?</h2>
+<div class="row"><div><label for="r1">Monthly take-home you want</label><input id="r1" type="number" min="0" value="1000"></div><div><label for="r2">Monthly business costs (internet, software)</label><input id="r2" type="number" min="0" value="50"></div><div><label for="r3">Tax rate %</label><input id="r3" type="number" min="0" max="60" value="10"></div></div>
+<div class="row"><div><label for="r4">Platform fee %</label><input id="r4" type="number" min="0" max="50" value="10"></div><div><label for="r5">Billable hours per month</label><input id="r5" type="number" min="1" value="80"></div></div>
+<div class="card"><div class="kv"><span>Hourly rate to quote</span><span class="big" id="ro1"></span></div><div class="kv"><span>Day rate (8 hours)</span><b id="ro2"></b></div><div class="kv"><span>Monthly income you must bill</span><b id="ro3"></b></div><p class="m s">Billable hours are only the hours you can charge for. Most freelancers spend part of the day on messages, finding work and admin, so 60 to 100 billable hours a month is common when you start.</p></div></section>
+
+<section id="fee" class="pn" hidden><h2>How much do I keep after platform fees?</h2>
+<div class="row"><div><label for="f1">Price you charge</label><input id="f1" type="number" min="0" value="100"></div><div><label for="f2">Withdrawal fee %</label><input id="f2" type="number" min="0" max="20" step="0.1" value="1"></div><div><label for="f3">Amount I want to keep</label><input id="f3" type="number" min="0" value="100"></div></div>
+<div class="row"><div><label for="fq">Find a platform</label><input id="fq" placeholder="Name"></div><div><label for="fc">Category</label><select id="fc"><option value="">All categories</option></select></div><div><label for="fo">Sort by</label><select id="fo"><option value="">Platform list order</option><option value="k">Lowest fee first</option></select></div></div>
+<p id="fn" class="note"></p>
+<div class="card" style="overflow-x:auto"><table class="t" id="ft"></table></div>
+<p class="m s">Fees marked here come from fee comparison websites, not from each platform's own page, and platforms change them often. Type the fee from the platform's page in any box and it is remembered on this device. Job boards such as Indeed or LinkedIn usually charge job seekers nothing, but some sites sell paid memberships, so check before you pay.</p></section>
+
+<section id="cur" class="pn" hidden><h2>Currency converter (world currencies)</h2>
+<p class="m">Live rates for about 160 currencies from countries all over the world. The rate provider updates them once a day.</p>
+<div class="row"><div><label for="c1">Amount</label><input id="c1" type="number" min="0" value="100"></div><div><label for="ca">From</label><select id="ca"></select></div><div style="flex:0 0 auto;align-self:end"><button class="btn o" id="cs" type="button">⇄ Swap</button></div><div><label for="cb">To</label><select id="cb"></select></div></div>
+<div class="row"><div><label for="c2">Use my own rate instead (optional): 1 "From" equals how many "To"?</label><input id="c2" type="number" min="0" step="0.0001" placeholder="Leave empty for the live rate"></div></div>
+<div class="card"><div class="kv"><span id="cl1"></span><span class="big" id="co1"></span></div><div class="kv"><span>Rate</span><b id="cr"></b></div><div class="kv"><span>Rates updated</span><span id="cu" class="m"></span></div><p id="cm" class="m s"></p></div>
+<h3 style="margin:14px 0 6px">Same amount in popular currencies</h3><div class="card" style="overflow-x:auto"><table class="t" id="cp"></table></div>
+<details class="card" style="margin-top:10px"><summary>All currencies</summary><input id="cq" placeholder="Search a country currency or code, e.g. Taka, INR" style="margin:10px 0"><div style="max-height:380px;overflow:auto"><table class="t" id="cx"></table></div></details>
+<p class="m s" style="margin-top:8px">Rates by <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">Exchange Rate API</a>. These are market rates. Banks and payment services add their own margin, so the amount you receive can be a little lower.</p></section>
+
+<section id="inv" class="pn" hidden><h2>Invoice maker</h2>
+<div class="row"><div><label for="i1">Your name or business</label><input id="i1"></div><div><label for="i2">Client name</label><input id="i2"></div><div><label for="i3">Invoice number</label><input id="i3" value="001"></div></div>
+<div class="row"><div><label for="i4">Invoice date</label><input id="i4" type="date"></div><div><label for="i5">Due date</label><input id="i5" type="date"></div><div><label for="i6">Currency symbol</label><input id="i6" value="$"></div><div><label for="i7">Tax %</label><input id="i7" type="number" min="0" value="0"></div></div>
+<label for="i8">Items, one per line: description | quantity | price each</label><textarea id="i8" rows="4">Video editing | 1 | 100
+Thumbnail design | 3 | 10</textarea>
+<label for="i9" style="margin-top:8px">Payment details or notes</label><textarea id="i9" rows="2" placeholder="e.g. Pay within 7 days to ..."></textarea>
+<p style="margin:10px 0"><button class="btn" id="ip" type="button">Print or save as PDF</button></p>
+<div id="invp" class="card"></div></section>
+
+<section id="tim" class="pn" hidden><h2>Time tracker</h2>
+<div class="row"><div><label for="t1">Project name</label><input id="t1" placeholder="e.g. Reel for client A"></div><div><label for="t2">Hourly rate</label><input id="t2" type="number" min="0" value="10"></div><div style="align-self:end"><button class="btn" id="ts" type="button" style="width:100%">Start timer</button></div></div>
+<div class="card"><div class="kv"><span>Running</span><span class="big" id="tc">00:00:00</span></div><div class="kv"><span>Total tracked</span><b id="tt1"></b></div><div class="kv"><span>Total earned</span><b id="tt2"></b></div></div>
+<div id="tl"></div></section>
+
+<section id="pro" class="pn" hidden><h2>Proposal builder</h2>
+<div class="row"><div><label for="p1">Job title</label><input id="p1"></div><div><label for="p2">Client name</label><input id="p2" placeholder="Hiring manager"></div><div><label for="p3">Your name</label><input id="p3"></div></div>
+<div class="row"><div><label for="p4">Your skills</label><input id="p4" placeholder="e.g. video editing, captions"></div><div><label for="p5">Years of experience</label><input id="p5" placeholder="e.g. 2"></div><div><label for="p6">Sample work link</label><input id="p6"></div></div>
+<div class="row"><div><label for="p7">Price</label><input id="p7" placeholder="e.g. $80"></div><div><label for="p8">Delivery time</label><input id="p8" placeholder="e.g. 3 days"></div></div>
+<label for="p9">Your proposal</label><textarea id="p9" rows="12" readonly></textarea><p style="margin-top:8px"><button class="btn" id="pc" type="button" data-txt="" onclick="cp(this)">Copy proposal</button></p>
+<p class="m s">Add one clear question about the project before you send. It shows you read the job.</p></section>
+<div data-ad="article"></div></main>
+<script>
+const N=id=>+$('#'+id).value||0,fm=(v,s)=>(s||'$')+(Math.round(v*100)/100).toLocaleString();
+const sv2=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}};
+document.querySelectorAll('#tb button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tb button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.pn').forEach(p=>p.hidden=p.id!=b.dataset.p)});
+/* rate */
+function rate(){const f=N('r4')/100,t=N('r3')/100,h=Math.max(1,N('r5'));const gross=(N('r1')/(1-Math.min(t,.9)))+N('r2'),bill=gross/(1-Math.min(f,.9));$('#ro1').textContent=fm(bill/h)+' / hour';$('#ro2').textContent=fm(bill/h*8);$('#ro3').textContent=fm(bill)}
+['r1','r2','r3','r4','r5'].forEach(i=>$('#'+i).oninput=rate);rate();
+/* fees */
+const FD={'Fiverr':[20,'Flat 20% of seller earnings'],'Upwork':[10,'0% to 15% set per contract, about 10% is common'],'Freelancer.com':[10,'10% or $5, whichever is more'],'Guru':[9,'9% on the free plan, lower with paid plans (5% to 2%)'],'PeoplePerHour':[20,'Starts at 20% and falls to 3.5% as you bill one client more'],'Workana':[10,'Reported between 5% and 15%'],'Contra':[0,'No commission. Payment processing fees may apply'],'Hubstaff Talent':[0,'Free for freelancers'],'Toptal':[0,'No commission taken from freelancer earnings'],'Arc':[0,'No commission for freelancers'],'Gun.io':[0,'No commission for freelancers'],'Braintrust':[0,'No commission for freelancers']};
+let FO=ld('jh_fees',{});
+CATS.forEach(c=>$('#fc').insertAdjacentHTML('beforeend','<option>'+esc(c)+'</option>'));
+const fv=n=>FO[n]!==undefined?FO[n]:(FD[n]?FD[n][0]:'');
+function frow(n,v){const p=N('f1'),w=N('f2')/100,g=N('f3');if(v===''||isNaN(+v))return['—','—'];v=+v;let fe=p*v/100;if(n=='Freelancer.com'&&v==10)fe=Math.max(5,fe);fe=Math.min(p,fe);return[fm((p-fe)*(1-w)),v<100?fm(g/((1-v/100)*(1-w))):'—']}
+function fees(){const q=$('#fq').value.trim().toLowerCase(),c=$('#fc').value;let L=P.filter(x=>(!c||x.c==c)&&(!q||x.n.toLowerCase().includes(q)));
+ if($('#fo').value=='k')L=L.slice().sort((a,b)=>{const x=fv(a.n),y=fv(b.n);return(x===''?1e9:+x)-(y===''?1e9:+y)});
+ $('#fn').textContent=L.length+' platforms shown. '+L.filter(x=>fv(x.n)!=='').length+' have a fee filled in. For the others, type the fee from the platform page.';
+ $('#ft').innerHTML='<tr><th>Platform</th><th>Fee %</th><th class="r">You keep</th><th class="r">Price to charge to keep '+fm(N('f3'))+'</th></tr>'+L.map(x=>{const v=fv(x.n),r=frow(x.n,v);return'<tr data-n="'+esc(x.n)+'"><td><b>'+esc(x.n)+'</b><br><span class="m s">'+esc(x.c)+(FD[x.n]?' · '+esc(FD[x.n][1]):'')+'</span></td><td><input class="fv" type="number" min="0" max="100" step="0.1" value="'+esc(v)+'" placeholder="%" style="width:84px"></td><td class="r"><b class="k">'+r[0]+'</b></td><td class="r pr">'+r[1]+'</td></tr>'}).join('')}
+$('#ft').oninput=e=>{if(!e.target.classList.contains('fv'))return;const tr=e.target.closest('tr'),n=tr.dataset.n;FO[n]=e.target.value;sv2('jh_fees',JSON.stringify(FO));const r=frow(n,e.target.value);tr.querySelector('.k').textContent=r[0];tr.querySelector('.pr').textContent=r[1]};
+['f1','f2','f3','fq','fc','fo'].forEach(i=>$('#'+i).oninput=fees);$('#fc').onchange=$('#fo').onchange=fees;fees();
+/* currency */
+let FX=null;
+const POP=['USD','EUR','GBP','BDT','INR','PKR','AED','SAR','CAD','AUD','JPY','CNY','SGD','MYR','TRY','NGN','KES','BRL','MXN','PHP'];
+let DN=null;try{DN=new Intl.DisplayNames(['en'],{type:'currency'})}catch(e){}
+const cn=c=>{try{return DN?DN.of(c):c}catch(e){return c}};
+async function fxLoad(){
+ const c=ld('jh_fx',null),now=Date.now();
+ if(c&&c.d&&c.d.time_next_update_unix&&now<c.d.time_next_update_unix*1000){FX=c.d;return}
+ try{const r=await fetch('https://open.er-api.com/v6/latest/USD'),d=await r.json();if(d.result=='success'&&d.rates){FX=d;sv2('jh_fx',JSON.stringify({t:now,d:d}));return}}catch(e){}
+ if(c&&c.d){FX=c.d;FX.stale=true}
+}
+function fxOpts(){const codes=FX?Object.keys(FX.rates).sort():POP.slice(),opt=c=>'<option value="'+c+'">'+c+' — '+esc(cn(c))+'</option>';
+ const h='<optgroup label="Popular">'+POP.filter(c=>!FX||FX.rates[c]).map(opt).join('')+'</optgroup><optgroup label="All currencies">'+codes.map(opt).join('')+'</optgroup>';
+ $('#ca').innerHTML=h;$('#cb').innerHTML=h;const s=ld('jh_fxsel',{a:'USD',b:'BDT'});$('#ca').value=s.a;$('#cb').value=s.b}
+const fxr=(a,b)=>{const o=N('c2');if(o>0)return o;if(!FX)return 0;const R=FX.rates;return R[a]&&R[b]?R[b]/R[a]:0},nf=v=>(Math.round(v*100)/100).toLocaleString(undefined,{maximumFractionDigits:2});
+function cur(){const a=$('#ca').value,b=$('#cb').value,amt=N('c1'),r=fxr(a,b);sv2('jh_fxsel',JSON.stringify({a:a,b:b}));
+ $('#cl1').textContent=nf(amt)+' '+a+' ('+cn(a)+') equals';$('#co1').textContent=r?nf(amt*r)+' '+b:'No rate yet';
+ $('#cr').textContent=r?'1 '+a+' = '+(Math.round(r*10000)/10000).toLocaleString(undefined,{maximumFractionDigits:4})+' '+b:'—';
+ $('#cu').textContent=N('c2')>0?'Your own rate':FX&&FX.time_last_update_utc?new Date(FX.time_last_update_utc).toLocaleString():'—';
+ $('#cm').textContent=N('c2')>0?'':!FX?'Could not load live rates. Check your internet, or type your own rate above.':FX.stale?'Could not refresh. These are the last saved rates, so they may be old.':'';
+ $('#cp').innerHTML=POP.filter(c=>c!=a&&(N('c2')>0?false:FX&&FX.rates[c])).map(c=>'<tr><td><b>'+c+'</b> <span class="m s">'+esc(cn(c))+'</span></td><td class="r"><b>'+nf(amt*fxr(a,c))+'</b></td></tr>').join('')||'<tr><td class="m">Live rates are needed for this list.</td></tr>';
+ const q=$('#cq').value.trim().toLowerCase();
+ $('#cx').innerHTML=FX&&!(N('c2')>0)?Object.keys(FX.rates).sort().filter(c=>c!=a&&(!q||c.toLowerCase().includes(q)||cn(c).toLowerCase().includes(q))).map(c=>'<tr><td><b>'+c+'</b> <span class="m s">'+esc(cn(c))+'</span></td><td class="r">'+nf(amt*fxr(a,c))+'</td></tr>').join(''):'';}
+['c1','c2','ca','cb','cq'].forEach(i=>$('#'+i).oninput=cur);$('#ca').onchange=$('#cb').onchange=cur;
+$('#cs').onclick=()=>{const x=$('#ca').value;$('#ca').value=$('#cb').value;$('#cb').value=x;cur()};
+fxOpts();cur();fxLoad().then(()=>{fxOpts();cur()});
+/* invoice */
+const td=new Date(),iso=d=>d.toISOString().slice(0,10);$('#i4').value=iso(td);$('#i5').value=iso(new Date(td.getTime()+7*864e5));
+function inv(){const s=$('#i6').value||'$',tx=N('i7')/100;let sub=0;
+ const rows=$('#i8').value.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(r=>r[0]).map(r=>{const q=parseFloat(r[1])||1,p=parseFloat(r[2])||0;sub+=q*p;return'<tr><td>'+esc(r[0])+'</td><td class="r">'+q+'</td><td class="r">'+fm(p,s)+'</td><td class="r">'+fm(q*p,s)+'</td></tr>'}).join('');
+ $('#invp').innerHTML='<h2 style="margin:0">INVOICE #'+esc($('#i3').value)+'</h2><p><b>From:</b> '+esc($('#i1').value||'Your name')+'<br><b>To:</b> '+esc($('#i2').value||'Client name')+'<br><b>Date:</b> '+esc($('#i4').value)+' · <b>Due:</b> '+esc($('#i5').value)+'</p><table class="t"><tr><th>Description</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Amount</th></tr>'+rows+'</table><div class="kv"><span>Subtotal</span><span>'+fm(sub,s)+'</span></div>'+(tx?'<div class="kv"><span>Tax ('+N('i7')+'%)</span><span>'+fm(sub*tx,s)+'</span></div>':'')+'<div class="kv"><b>Total due</b><span class="big">'+fm(sub*(1+tx),s)+'</span></div><p class="m">'+esc($('#i9').value).replace(/\n/g,'<br>')+'</p>'}
+['i1','i2','i3','i4','i5','i6','i7','i8','i9'].forEach(i=>$('#'+i).oninput=inv);inv();$('#ip').onclick=()=>print();
+/* timer */
+let run=ld('jh_run',null),logs=ld('jh_time',[]);
+const hms=s=>[s/3600,s%3600/60,s%60].map(v=>String(Math.floor(v)).padStart(2,'0')).join(':');
+function tdraw(){const sec=logs.reduce((a,l)=>a+l.s,0),earn=logs.reduce((a,l)=>a+l.s/3600*l.r,0);$('#tt1').textContent=hms(sec);$('#tt2').textContent=fm(earn);
+ $('#tl').innerHTML=logs.slice().reverse().map((l,i)=>'<div class="res"><b>'+esc(l.n||'No name')+'</b><span>'+hms(l.s)+'</span><span>'+fm(l.s/3600*l.r)+'</span><button class="btn o" data-i="'+(logs.length-1-i)+'">Delete</button></div>').join('');
+ $('#ts').textContent=run?'Stop and save':'Start timer'}
+setInterval(()=>{$('#tc').textContent=run?hms(Math.floor((Date.now()-run.t)/1000)):'00:00:00'},500);
+$('#ts').onclick=()=>{if(run){logs.push({n:run.n,r:run.r,s:Math.max(1,Math.floor((Date.now()-run.t)/1000)),d:Date.now()});run=null;sv2('jh_time',JSON.stringify(logs))}else run={n:$('#t1').value.trim(),r:N('t2'),t:Date.now()};sv2('jh_run',JSON.stringify(run));tdraw()};
+$('#tl').onclick=e=>{const b=e.target.closest('button');if(b){logs.splice(+b.dataset.i,1);sv2('jh_time',JSON.stringify(logs));tdraw()}};tdraw();
+/* proposal */
+function pro(){const v=id=>$('#'+id).value.trim();
+ const t='Hello '+(v('p2')||'there')+',\n\nI read your post for "'+(v('p1')||'your project')+'" and I would like to help. I work in '+(v('p4')||'[your skills]')+(v('p5')?' and I have '+v('p5')+' years of experience.':'.')+'\n\nHow I will work:\n1. I confirm the goals and details with you.\n2. I deliver the first version in '+(v('p8')||'[delivery time]')+'.\n3. I make revisions until you are happy, within the agreed scope.\n\n'+(v('p6')?'Samples of my work: '+v('p6')+'\n\n':'')+'Price: '+(v('p7')||'[price]')+'\n\nBefore I start, could you tell me [one question about your project]?\n\nBest regards,\n'+(v('p3')||'[Your name]');
+ $('#p9').value=t;$('#pc').dataset.txt=t}
+['p1','p2','p3','p4','p5','p6','p7','p8'].forEach(i=>$('#'+i).oninput=pro);pro();
+/* open a tab from the link (#rate, #fee, #cur, #inv, #tim, #pro) and fill an invoice from a dashboard project */
+function openTab(id){const b=document.querySelector('#tb [data-p="'+id+'"]');if(b)b.click()}
+openTab(location.hash.slice(1));addEventListener('hashchange',()=>openTab(location.hash.slice(1)));
+const DR=ld('jh_invdraft',null);if(DR){$('#i2').value=DR.client||'';$('#i8').value=(DR.title||'Project')+' | 1 | '+(DR.amt||0);if(DR.sym)$('#i6').value=DR.sym;try{localStorage.removeItem('jh_invdraft')}catch(e){}openTab('inv');inv()}
+</script></body></html>

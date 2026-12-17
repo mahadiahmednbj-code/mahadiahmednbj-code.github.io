@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><script>window.__jhgtm=1;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-52PQ3PJJ');</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-C3DKZ3LE7S"></script><script>window.__jhga=1;window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('js',new Date());gtag('config','G-C3DKZ3LE7S');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-site-verification" content="lGB8GUespf3anwGpOH1IYATlTyNpY8ypzTQWcnvbPcw"><meta name="google-adsense-account" content="ca-pub-9174323744315389"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9174323744315389" crossorigin="anonymous"></script><script src="site.js"></script><title>Freelancer Profile Card – Free Link in Bio | Job Hunt</title><meta name="description" content="Create a free shareable freelancer profile card with your skills, rate and links. Share it on WhatsApp, Facebook or your bio."><link rel="canonical" href="https://mahadiahmednbj-code.github.io/profile.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Job Hunt"><meta property="og:title" content="Freelancer Profile Card – Free Link in Bio | Job Hunt"><meta property="og:description" content="Create a free shareable freelancer profile card with your skills, rate and links. Share it on WhatsApp, Facebook or your bio."><meta property="og:url" content="https://mahadiahmednbj-code.github.io/profile.html"><meta property="og:image" content="https://mahadiahmednbj-code.github.io/logo.png"></head>
+<body data-page="profile">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-52PQ3PJJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<section class="hero sm"><div class="wrap"><h1>Freelancer Profile Card</h1><p>Make a clean profile card and share it as one link.</p></div></section>
+<main class="wrap"><div data-ad="banner"></div>
+<div id="vw" hidden></div>
+<div id="bd">
+<div class="note">Create a shareable profile card. Everything you type is stored inside the link itself, so Job Hunt never keeps it. Anyone with the link can see the card, so add only what you want public.</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start">
+<form id="pf" class="card" onsubmit="return false">
+<div class="row"><div><label for="nm">Your name</label><input id="nm" maxlength="60"></div><div><label for="hl">Headline</label><input id="hl" maxlength="90" placeholder="e.g. Short-form video editor"></div></div>
+<div class="row"><div><label for="loc">Location</label><input id="loc" maxlength="50" placeholder="e.g. Dhaka, Bangladesh"></div><div><label for="rt">Rate</label><input id="rt" maxlength="40" placeholder="e.g. From $10 per video"></div></div>
+<label for="bio">About you</label><textarea id="bio" rows="4" maxlength="400"></textarea>
+<label for="sv" style="margin-top:8px">Services (separate with commas)</label><input id="sv" maxlength="150" placeholder="Reels, YouTube edits, captions">
+<label for="l1" style="margin-top:8px">Links, one per box: Label | web address</label>
+<input id="l1" maxlength="150" placeholder="Portfolio | mysite.com" style="margin-bottom:6px"><input id="l2" maxlength="150" placeholder="YouTube | youtube.com/@name" style="margin-bottom:6px"><input id="l3" maxlength="150" placeholder="Fiverr | fiverr.com/name">
+<div class="row"><div><label for="wa">WhatsApp number (with country code)</label><input id="wa" maxlength="20" placeholder="e.g. 8801XXXXXXXXX"></div><div><label for="em">Email</label><input id="em" maxlength="80"></div></div>
+</form>
+<div><div id="pv"></div><p style="margin-top:10px"><button class="btn" id="cl" type="button">Copy my card link</button> <button class="btn o" id="sh" type="button">Share</button> <button class="btn o" id="pr" type="button">Print or save as PDF</button></p></div>
+</div></div></main><style>@media print{body *{visibility:hidden}.pc,.pc *{visibility:visible}.pc{position:absolute;left:0;top:0;width:100%}}</style>
+<script>
+const F=['nm','hl','loc','rt','bio','sv','l1','l2','l3','wa','em'];
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>{try{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){return null}};
+const safe=u=>{u=(u||'').trim();if(/^https?:\/\//i.test(u))return u;if(/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(u))return'https://'+u;return''};
+function card(o){const ini=(o.nm||'?').trim().split(/\s+/).slice(0,2).map(w=>w.charAt(0)).join('').toUpperCase();
+ const links=['l1','l2','l3'].map(k=>o[k]).filter(Boolean).map(x=>{const a=x.split('|'),lab=a.length>1?a[0]:'',u=safe(a.length>1?a.slice(1).join('|'):x);return u?'<a class="btn o" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc((lab||u).trim())+' ↗</a>':''}).join('');
+ const wa=(o.wa||'').replace(/\D/g,''),em=(o.em||'').trim();
+ return'<div class="card pc"><div class="hd"><span class="av" style="background:#059669;width:64px;height:64px;font-size:1.4rem;border-radius:18px">'+esc(ini)+'</span><div><h3 style="font-size:1.3rem">'+esc(o.nm||'Your name')+'</h3><p class="m">'+esc(o.hl||'Your headline')+'</p></div></div><p>'+(o.loc?'<span class="tag">'+esc(o.loc)+'</span>':'')+(o.rt?'<span class="tag pay">'+esc(o.rt)+'</span>':'')+'</p><p>'+esc(o.bio||'Write a short line about the results you give clients.').replace(/\n/g,'<br>')+'</p><p>'+(o.sv||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</p><div class="ac" style="flex-wrap:wrap">'+links+(wa.length>6?'<a class="btn" href="https://wa.me/'+wa+'" target="_blank" rel="noopener noreferrer">WhatsApp</a>':'')+(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)?'<a class="btn" href="mailto:'+esc(em)+'">Email</a>':'')+'</div><p class="m s" style="margin-top:10px">Made with Job Hunt</p></div>'}
+const h=location.hash.match(/^#c=(.+)$/),shared=h?dec(h[1]):null;
+if(shared){$('#bd').hidden=true;$('#vw').hidden=false;document.title=(shared.nm||'Profile')+' – Freelancer profile | Job Hunt';$('#vw').innerHTML='<div style="max-width:520px;margin:0 auto">'+card(shared)+'<p style="margin-top:12px"><button class="btn o" type="button" onclick="shareOpen()">Share this card</button> <a class="btn" href="profile.html">Make my own card</a></p></div>'}
+else{
+ let o={};try{o=JSON.parse(localStorage.getItem('jh_card')||'{}')}catch(e){}
+ F.forEach(k=>{$('#'+k).value=o[k]||''});
+ const get=()=>{const r={};F.forEach(k=>{r[k]=$('#'+k).value.trim()});return r};
+ const draw=()=>{const r=get();$('#pv').innerHTML=card(r);try{localStorage.setItem('jh_card',JSON.stringify(r))}catch(e){}};
+ F.forEach(k=>$('#'+k).addEventListener('input',draw));draw();
+ const link=()=>location.origin+location.pathname+'#c='+enc(get());
+ $('#cl').onclick=function(){this.dataset.txt=link();cp(this)};
+ $('#sh').onclick=()=>shareOpen(link(),(get().nm||'My')+' – freelancer profile','My freelancer profile card:');
+ $('#pr').onclick=()=>print();
+}
+</script></body></html>
